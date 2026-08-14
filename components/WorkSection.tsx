@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Play, Pause, ExternalLink } from "lucide-react";
 
@@ -10,7 +11,8 @@ interface Project {
   name: string;
   description: string;
   stack: string[];
-  video: string;
+  video?: string;
+  image?: string;
   accent: string;
   tag: string;
   href: string;
@@ -39,6 +41,17 @@ const devProjects: Project[] = [
     tag: "Booking · Luxury",
     href: "https://github.com/hassanlmezher/Salon-Pastel",
     linkLabel: "View on GitHub",
+  },
+  {
+    name: "InChouf",
+    description:
+      "InChouf is a local discovery platform for finding the best places and experiences across Lebanon's Chouf region. Visitors can search and explore curated spots by category—including restaurants, nature, culture, sports, stays, sunset cafés, and nightlife—while local businesses can submit their venues and reach new customers.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    image: "/inchouf_mockup.png",
+    accent: "#55c5a5",
+    tag: "Local Discovery · Tourism",
+    href: "https://inchouf.com",
+    linkLabel: "Visit Website",
   },
 ];
 
@@ -121,18 +134,28 @@ function ProjectCard({
     >
       {/* ── Video wrapper ───────────────────────────────────────── */}
       <div className="relative aspect-video w-full overflow-hidden bg-[#060a14]">
-        <video
-          ref={videoRef}
-          src={project.video}
-          autoPlay
-          muted
-          playsInline
-          loop
-          preload="auto"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-        />
+        {project.video ? (
+          <video
+            ref={videoRef}
+            src={project.video}
+            autoPlay
+            muted
+            playsInline
+            loop
+            preload="auto"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+          />
+        ) : (
+          <Image
+            src={project.image!}
+            alt={`${project.name} website preview`}
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        )}
 
         {/* Gradient overlay */}
         <div
@@ -152,20 +175,22 @@ function ProjectCard({
         />
 
         {/* Controls: play button */}
-        <div className="absolute bottom-3 left-0 right-0 flex items-center justify-center">
-          <button
-            onClick={togglePlay}
-            aria-label={playing ? "Pause video" : "Play video"}
-            className="flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition-transform duration-200 hover:scale-110 active:scale-95"
-            style={{
-              borderColor: project.accent + "55",
-              background: "rgba(5,7,15,0.65)",
-              color: project.accent,
-            }}
-          >
-            {playing ? <Pause size={16} /> : <Play size={16} />}
-          </button>
-        </div>
+        {project.video && (
+          <div className="absolute bottom-3 left-0 right-0 flex items-center justify-center">
+            <button
+              onClick={togglePlay}
+              aria-label={playing ? "Pause video" : "Play video"}
+              className="flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition-transform duration-200 hover:scale-110 active:scale-95"
+              style={{
+                borderColor: project.accent + "55",
+                background: "rgba(5,7,15,0.65)",
+                color: project.accent,
+              }}
+            >
+              {playing ? <Pause size={16} /> : <Play size={16} />}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* ── Card body ───────────────────────────────────────────── */}
