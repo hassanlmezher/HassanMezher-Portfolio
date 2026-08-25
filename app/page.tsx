@@ -12,14 +12,13 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="overflow-x-hidden w-full">
+      <main className="app-shell overflow-x-hidden">
         <HeroSection />
         <ApiSection />
         <WorkSection />
         <ContactSection />
         <Footer />
       </main>
-      {/* Global drawer — rendered outside main so it stacks correctly */}
       <ApiDocsDrawer />
     </>
   );

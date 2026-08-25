@@ -1,206 +1,117 @@
 "use client";
 
+import { TypewriterHeading } from "@/components/TypewriterHeading";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Github, Linkedin, Mail, Send, Terminal } from "lucide-react";
 import type { FormEvent } from "react";
 import { useState } from "react";
 
 type State = "idle" | "sending" | "sent";
 
+const links = [
+  { icon: Mail, protocol: "mailto", value: "hassanmezher084@gmail.com", href: "mailto:hassanmezher084@gmail.com" },
+  { icon: Github, protocol: "git", value: "github.com/hassanlmezher", href: "https://github.com/hassanlmezher" },
+  { icon: Linkedin, protocol: "https", value: "linkedin.com/in/hassan-mezher", href: "https://www.linkedin.com/in/hassan-mezher-7475b6304/" },
+];
+
 export function ContactSection() {
-  const [form,  setForm]  = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [state, setState] = useState<State>("idle");
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     if (state !== "idle") return;
     setState("sending");
-
-    setTimeout(() => {
-      const body = `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`;
+    const body = `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`;
+    window.setTimeout(() => {
       window.location.href = `mailto:hassanmezher084@gmail.com?subject=${encodeURIComponent("Portfolio contact")}&body=${encodeURIComponent(body)}`;
       setState("sent");
-    }, 900);
+    }, 650);
   }
 
-  const inputBase =
-    "w-full rounded-xl border bg-transparent px-4 py-3 text-sm outline-none transition-all duration-200 placeholder:opacity-30";
-  const inputStyle = { borderColor: "var(--line)", color: "var(--foreground)" };
-
-  const focusStyle = (accentVar: string) => ({
-    onFocus: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      e.currentTarget.style.borderColor = accentVar;
-      e.currentTarget.style.boxShadow = `0 0 0 3px ${accentVar}18`;
-    },
-    onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      e.currentTarget.style.borderColor = "var(--line)";
-      e.currentTarget.style.boxShadow = "none";
-    },
-  });
+  const inputClass = "w-full border-0 bg-transparent px-0 py-2 font-mono text-sm outline-none placeholder:text-[var(--subtle)]";
 
   return (
-    <section id="contact" className="px-6 py-16 lg:py-24">
-      <div className="mx-auto max-w-[1400px]">
+    <section id="contact" className="section-divider py-20 sm:py-28 lg:py-36">
+      <div className="section-wrap">
+        <div className="grid gap-10 lg:grid-cols-[0.55fr_1.45fr] lg:items-end">
+          <div><span className="section-index">03 / contact.sh</span></div>
+          <div>
+            <TypewriterHeading eyebrow="connection =" code="ssh">Let&apos;s build something.</TypewriterHeading>
+            <p className="mt-7 max-w-2xl text-base leading-8" style={{ color: "var(--muted)" }}>
+              Have a product to ship, a tricky interface to untangle, or a full-stack role with meaningful problems? Send the first commit.
+            </p>
+          </div>
+        </div>
 
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-16 text-center lg:text-left"
-        >
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest" style={{ color: "var(--neon-pink)" }}>
-            Contact
-          </p>
-          <h2
-            className="text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl md:text-5xl"
-            style={{ color: "var(--foreground)", fontFamily: "var(--font-outfit), sans-serif" }}
-          >
-            Let&apos;s talk.
-          </h2>
-          <p className="mt-4 max-w-md text-base leading-relaxed mx-auto lg:mx-0" style={{ color: "var(--muted)" }}>
-            Open to full-time roles, freelance projects, and interesting collaborations.
-          </p>
-        </motion.div>
+        <div className="mt-16 grid gap-5 lg:grid-cols-[0.72fr_1.28fr]">
+          <motion.div initial={{ opacity: 0, x: -18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="flex flex-col gap-3">
+            {links.map(({ icon: Icon, protocol, value, href }, index) => (
+              <motion.a
+                key={protocol}
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noreferrer" : undefined}
+                className="group flex items-center gap-4 rounded-xl border p-4"
+                style={{ borderColor: "var(--line)", background: "var(--surface)" }}
+                whileHover={{ x: 5 }}
+                transition={{ type: "spring", stiffness: 320, damping: 24 }}
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg border" style={{ borderColor: "var(--line-bright)", color: index === 0 ? "var(--green)" : index === 1 ? "var(--foreground)" : "var(--sky)" }}><Icon size={17} /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-mono text-[9px] uppercase tracking-[0.14em]" style={{ color: "var(--subtle)" }}>{protocol}://</span>
+                  <span className="mt-1 block truncate font-mono text-[11px]" style={{ color: "var(--foreground-soft)" }}>{value}</span>
+                </span>
+                <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" style={{ color: "var(--muted)" }} />
+              </motion.a>
+            ))}
 
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
-
-          {/* Left — Social links */}
-          <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col justify-between"
-          >
-            <div className="space-y-4">
-              {[
-                {
-                  icon: <Mail size={18} />,
-                  label: "Email",
-                  value: "hassanmezher084@gmail.com",
-                  href: "mailto:hassanmezher084@gmail.com",
-                },
-                {
-                  icon: <Linkedin size={18} />,
-                  label: "LinkedIn",
-                  value: "hassan-mezher",
-                  href: "https://www.linkedin.com/in/hassan-mezher-7475b6304/",
-                },
-                {
-                  icon: <Github size={18} />,
-                  label: "GitHub",
-                  value: "hassanlmezher",
-                  href: "https://github.com/hassanlmezher",
-                },
-              ].map(({ icon, label, value, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel={href.startsWith("http") ? "noreferrer" : undefined}
-                  className="flex items-center gap-4 rounded-2xl border p-4 transition-all duration-200 hover:border-opacity-60 hover:-translate-y-0.5"
-                  style={{ borderColor: "var(--line)", background: "rgba(255,255,255,0.02)" }}
-                >
-                  <span
-                    className="grid size-10 shrink-0 place-items-center rounded-xl border"
-                    style={{ borderColor: "var(--line)", color: "var(--muted)" }}
-                  >
-                    {icon}
-                  </span>
-                  <div>
-                    <p className="text-xs font-medium" style={{ color: "var(--subtle)" }}>{label}</p>
-                    <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>{value}</p>
-                  </div>
-                </a>
-              ))}
-            </div>
-
-            <div
-              className="mt-8 rounded-2xl border p-5"
-              style={{ borderColor: "var(--line)", background: "rgba(255,255,255,0.02)" }}
-            >
-              <div className="flex items-center gap-2 mb-2">
-                <span className="size-2 rounded-full" style={{ background: "var(--neon-green)" }} />
-                <span className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>Available now</span>
-              </div>
-              <p className="text-sm" style={{ color: "var(--muted)" }}>
-                Response time typically under 24 hours.
-              </p>
+            <div className="mt-2 rounded-xl border p-5" style={{ borderColor: "rgba(185,242,124,.22)", background: "var(--green-soft)" }}>
+              <div className="flex items-center gap-2 font-mono text-[10px] font-semibold" style={{ color: "var(--green)" }}><span className="status-pulse size-1.5 rounded-full bg-[var(--green)]" /> process.env.AVAILABLE = true</div>
+              <p className="mt-3 text-xs leading-6" style={{ color: "var(--muted)" }}>Open to full-time opportunities, freelance builds, and thoughtful collaborations. Typical response time: under 24 hours.</p>
             </div>
           </motion.div>
 
-          {/* Right — Form */}
           <motion.form
-            initial={{ opacity: 0, x: 16 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.08 }}
+            transition={{ delay: 0.08 }}
             onSubmit={handleSubmit}
-            className="flex flex-col gap-4 rounded-2xl border p-5 sm:p-7"
-            style={{ borderColor: "var(--line)", background: "rgba(255,255,255,0.02)" }}
+            className="ide-panel"
           >
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="flex flex-col gap-1.5">
-                <span className="text-xs font-medium" style={{ color: "var(--subtle)" }}>Name</span>
-                <input
-                  name="name"
-                  required
-                  placeholder="Your name"
-                  value={form.name}
-                  onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  className={inputBase}
-                  style={inputStyle}
-                  {...focusStyle("var(--neon-blue)")}
-                />
-              </label>
-              <label className="flex flex-col gap-1.5">
-                <span className="text-xs font-medium" style={{ color: "var(--subtle)" }}>Email</span>
-                <input
-                  name="email"
-                  type="email"
-                  required
-                  placeholder="your@email.com"
-                  value={form.email}
-                  onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                  className={inputBase}
-                  style={inputStyle}
-                  {...focusStyle("var(--neon-blue)")}
-                />
+            <div className="ide-topbar">
+              <div className="ide-dots"><span style={{ background: "#ed7968" }} /><span style={{ background: "#f0b860" }} /><span style={{ background: "#82ba68" }} /></div>
+              <div className="ide-tab"><Terminal size={12} style={{ color: "var(--green)" }} /> new-message.sh</div>
+              <span className="ml-auto pr-4 font-mono text-[9px]" style={{ color: "#697169" }}>zsh</span>
+            </div>
+
+            <div className="p-5 sm:p-8">
+              <p className="font-mono text-[10px]" style={{ color: "var(--subtle)" }}># initialize a new conversation</p>
+              <div className="mt-7 grid gap-6 sm:grid-cols-2">
+                <label className="block border-b pb-1" style={{ borderColor: "var(--line-bright)" }}>
+                  <span className="block font-mono text-[9px] uppercase tracking-[0.13em]" style={{ color: "var(--amber)" }}>const name =</span>
+                  <input name="name" required autoComplete="name" placeholder={'"Your name"'} value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} className={inputClass} style={{ color: "var(--foreground)" }} />
+                </label>
+                <label className="block border-b pb-1" style={{ borderColor: "var(--line-bright)" }}>
+                  <span className="block font-mono text-[9px] uppercase tracking-[0.13em]" style={{ color: "var(--amber)" }}>const email =</span>
+                  <input name="email" type="email" required autoComplete="email" placeholder={'"you@domain.com"'} value={form.email} onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))} className={inputClass} style={{ color: "var(--foreground)" }} />
+                </label>
+              </div>
+              <label className="mt-7 block rounded-lg border p-4" style={{ borderColor: "var(--line)", background: "var(--panel-soft)" }}>
+                <span className="block font-mono text-[9px] uppercase tracking-[0.13em]" style={{ color: "var(--amber)" }}>message.md</span>
+                <textarea name="message" required rows={7} placeholder="Tell me about the problem, product, or opportunity..." value={form.message} onChange={(event) => setForm((current) => ({ ...current, message: event.target.value }))} className={`${inputClass} mt-2 resize-none leading-6`} style={{ color: "var(--foreground)" }} />
               </label>
             </div>
 
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium" style={{ color: "var(--subtle)" }}>Message</span>
-              <textarea
-                name="message"
-                required
-                rows={5}
-                placeholder="Tell me about your project or opportunity..."
-                value={form.message}
-                onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                className={`${inputBase} resize-none`}
-                style={inputStyle}
-                {...(focusStyle("var(--neon-blue)") as unknown as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
-              />
-            </label>
-
-            <button
-              type="submit"
-              disabled={state !== "idle"}
-              className="flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
-              style={{ background: "var(--neon-blue)" }}
-            >
-              {state === "idle"    && "Send message"}
-              {state === "sending" && (
-                <>
-                  <span className="size-4 animate-spin rounded-full border-2 border-white/30" style={{ borderTopColor: "white" }} />
-                  Sending…
-                </>
-              )}
-              {state === "sent" && "✓ Message sent!"}
-            </button>
+            <div className="terminal-strip flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <p><span className="terminal-prompt">hassan@portfolio</span><span>:~/inbox $ </span><span style={{ color: "#d2d6cf" }}>git push origin hello</span></p>
+              <button type="submit" disabled={state !== "idle"} className="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-mono text-[10px] font-bold disabled:opacity-70" style={{ background: state === "sent" ? "var(--green-soft)" : "var(--green)", color: state === "sent" ? "var(--green)" : "#141810" }}>
+                {state === "idle" && <><Send size={12} /> send_message()</>}
+                {state === "sending" && <><span className="size-3 animate-spin rounded-full border border-current border-t-transparent" /> pushing…</>}
+                {state === "sent" && <><Check size={12} /> draft_opened</>}
+              </button>
+            </div>
           </motion.form>
         </div>
       </div>

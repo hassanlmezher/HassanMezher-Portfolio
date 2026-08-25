@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050810",
+  themeColor: "#0b0d0c",
 };
 
 // Prevent FOUC — reads localStorage and applies theme class before React hydrates

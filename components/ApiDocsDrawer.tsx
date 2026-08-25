@@ -9,7 +9,8 @@ const endpoints = [
   {
     method:      "GET",
     path:        "/profile",
-    color:       "#00ff88",
+    color:       "#b9f27c",
+    href:        "#api",
     status:      200,
     description: "Returns a JSON object of Hassan's professional profile — name, role, education, experience, and focus areas.",
     response: `{
@@ -23,7 +24,8 @@ const endpoints = [
   {
     method:      "GET",
     path:        "/stack",
-    color:       "#4d8fff",
+    color:       "#77b9d4",
+    href:        "#api",
     status:      200,
     description: "Returns the full technology dependency tree — client layer, server layer, and toolchain.",
     response: `{
@@ -35,19 +37,21 @@ const endpoints = [
   {
     method:      "GET",
     path:        "/projects",
-    color:       "#ffb347",
+    color:       "#f0b860",
+    href:        "#work",
     status:      200,
-    description: "Returns an array of full-stack projects including Shopora, Family ToDo, and Notes API.",
+    description: "Returns an array of shipped product work including Shopora, Salon Pastel, InChouf, and Medibooks.",
     response: `[
   { "name": "Shopora", "type": "commerce", "status": 200 },
-  { "name": "Family ToDo", "type": "productivity" },
-  { "name": "Notes API", "type": "secure-data" }
+  { "name": "Salon Pastel", "type": "booking", "status": 200 },
+  { "name": "InChouf", "type": "discovery", "status": 200 }
 ]`,
   },
   {
     method:      "POST",
     path:        "/contact",
-    color:       "#ff6b9d",
+    color:       "#ed7968",
+    href:        "#contact",
     status:      201,
     description: "Sends a message directly to Hassan. Required fields: name, email, message.",
     response: `{
@@ -175,8 +179,8 @@ export function ApiDocsDrawer() {
                       <span
                         className="rounded-full border px-2.5 py-1 font-mono text-xs"
                         style={{
-                          borderColor: "rgba(0,255,136,0.3)",
-                          background: "rgba(0,255,136,0.08)",
+                          borderColor: "rgba(185,242,124,0.3)",
+                          background: "rgba(185,242,124,0.08)",
                           color: "var(--neon-green)",
                         }}
                       >
@@ -188,13 +192,13 @@ export function ApiDocsDrawer() {
                     <div className="grid gap-4 p-5 sm:grid-cols-[1fr_1fr]">
                       <div>
                         <p className="font-mono text-xs mb-2" style={{ color: "var(--muted)" }}>
-                          // Description
+                          {"// Description"}
                         </p>
                         <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                           {ep.description}
                         </p>
                         <a
-                          href={`#${ep.path.replace("/", "")}`}
+                          href={ep.href}
                           onClick={() => setDocsDrawerOpen(false)}
                           className="mt-3 inline-flex items-center gap-1 font-mono text-xs transition-colors hover:underline"
                           style={{ color: ep.color }}
@@ -207,7 +211,7 @@ export function ApiDocsDrawer() {
                         style={{ borderColor: "rgba(255,255,255,0.08)", background: "#030507" }}
                       >
                         <p className="font-mono text-xs mb-2" style={{ color: "rgba(255,255,255,0.3)" }}>
-                          // Example response
+                          {"// Example response"}
                         </p>
                         <pre
                           className="font-mono text-xs leading-5 overflow-auto"
