@@ -20,11 +20,12 @@ export function ManifestoSection() {
         </div>
 
         <motion.h2
-          className="manifesto-scene__statement"
+          className="manifesto-scene__statement lit-word"
           initial={{ opacity: 0, y: 48 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-120px" }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          data-cursor="LIGHT"
         >
           Product thinking, interface craft, and backend discipline in the same build loop.
         </motion.h2>

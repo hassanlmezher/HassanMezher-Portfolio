@@ -5,6 +5,7 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
+import { LightingLayer } from "@/components/LightingLayer";
 import { ManifestoSection } from "@/components/ManifestoSection";
 import { Navbar } from "@/components/Navbar";
 import { WorkSection } from "@/components/WorkSection";
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <BootLoader />
+      <LightingLayer />
       <CustomCursor />
       <Navbar />
       <main>

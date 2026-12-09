@@ -19,8 +19,7 @@ const wordVariants: Variants = {
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.16]);
-  const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, 76]);
 
   return (
     <section id="hero" ref={ref} className="hero-scene scene-dark">
@@ -33,14 +32,41 @@ export function HeroSection() {
         <span>{profile.location}</span>
       </div>
 
-      <motion.div className="hero-scene__title" style={{ scale, y }}>
-        {["Creative", "Software", "Engineer"].map((word, index) => (
+      <motion.div className="hero-scene__title" style={{ y }}>
+        <div className="status-badge">
+          <i /> Available for New Opportunities / Remote & Relocation
+        </div>
+        <motion.span
+          className="hero-scene__label"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.55 }}
+        >
+          Full-Stack Portfolio
+        </motion.span>
+        {["Hassan", "Mezher"].map((word, index) => (
           <div className="mask-line" key={word}>
-            <motion.span variants={wordVariants} initial="hidden" animate="visible" custom={index}>
+            <motion.span
+              className="lit-word"
+              variants={wordVariants}
+              initial="hidden"
+              animate="visible"
+              custom={index}
+              data-cursor="LIGHT"
+            >
               {word}
             </motion.span>
           </div>
         ))}
+        <motion.p
+          className="hero-scene__role lit-word"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.78, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          data-cursor="LIGHT"
+        >
+          Software Engineer / Creative Developer
+        </motion.p>
       </motion.div>
 
       <motion.div

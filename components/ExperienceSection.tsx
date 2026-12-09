@@ -30,7 +30,9 @@ export function ExperienceSection() {
             <span>04</span>
             <span>Experience / Journey</span>
           </div>
-          <h2>Built through study, production context, and independent product work.</h2>
+          <h2 className="lit-word" data-cursor="LIGHT">
+            Built through study, production context, and independent product work.
+          </h2>
         </div>
 
         <div className="timeline">

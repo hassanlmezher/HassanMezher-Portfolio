@@ -28,7 +28,9 @@ export function ContactSection() {
             <span>05</span>
             <span>Contact / Finale</span>
           </div>
-          <h2>Let&apos;s build the next useful thing.</h2>
+          <h2 className="lit-word" data-cursor="LIGHT">
+            Let&apos;s build the next useful thing.
+          </h2>
           <p>
             Open to full-time opportunities, freelance builds, and thoughtful collaborations
             around product engineering, interface craft, and full-stack systems.
